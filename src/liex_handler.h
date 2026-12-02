@@ -9,6 +9,7 @@ struct liex_data {
     ssize_t trig_usec;
 
     uint16_t code;
+    int32_t value;
 };
 
 struct liex_handler {

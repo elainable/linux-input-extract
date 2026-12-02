@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 int main(void) {
-    struct keyboard_list_data *keyboards = liex_keyboard_list();
+    struct liex_keyboard_list_data *keyboards = liex_keyboard_list();
 
     if (keyboards == NULL || keyboards->length == 0) {
         fprintf(stderr, "no keyboards\n");

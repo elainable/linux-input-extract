@@ -48,6 +48,7 @@ int liex_handler_extract_once(struct liex_handler* handler, struct liex_data *ou
         out->trig_sec = ev.time.tv_sec;
         out->trig_usec = ev.time.tv_usec;
         out->code = ev.code;
+        out->value = ev.value;
 
         return 0;
     }
