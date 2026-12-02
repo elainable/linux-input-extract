@@ -30,7 +30,7 @@ static int is_keyboard(const char *path) {
     return err >= 0 && has_key(bits, KEY_A) && has_key(bits, KEY_SPACE);
 }
 
-struct keyboard_list_data *liex_keyboard_list(void) {
+struct liex_keyboard_list_data *liex_keyboard_list(void) {
     glob_t found;
 
     if (glob(DEV_INPUT_EVENTS, 0, NULL, &found) != 0)
@@ -45,7 +45,7 @@ struct keyboard_list_data *liex_keyboard_list(void) {
 
     globfree(&found);
 
-    struct keyboard_list_data *data = malloc(sizeof(struct keyboard_list_data));
+    struct liex_keyboard_list_data *data = malloc(sizeof(struct liex_keyboard_list_data));
 
     if (list == NULL || data == NULL) {
         free(list);
@@ -59,7 +59,7 @@ struct keyboard_list_data *liex_keyboard_list(void) {
     return data;
 }
 
-void liex_keyboard_list_free(struct keyboard_list_data *data) {
+void liex_keyboard_list_free(struct liex_keyboard_list_data *data) {
     for (unsigned int i = 0; i < data->length; i++)
         free(data->keyboard_paths[i]);
 
