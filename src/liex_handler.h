@@ -13,8 +13,9 @@ struct liex_handler {
 };
 
 struct liex_handler *liex_handler_create(char *ev_path);
-void liex_handler_free(struct liex_handler *reader);
+void liex_handler_free(struct liex_handler *handler);
 
-int liex_handler_extract_once(struct liex_handler* reader, struct liex_data *out);
+int liex_handler_extract_once(struct liex_handler* handler, struct liex_data *out);
+void liex_handler_drain(struct liex_handler* handler);
 
 #endif

@@ -12,28 +12,28 @@ struct liex_handler *liex_handler_create(char *ev_path) {
         return NULL;
     }
 
-    struct liex_handler *reader = malloc(sizeof(struct liex_handler));
+    struct liex_handler *handler = malloc(sizeof(struct liex_handler));
 
-    if (reader == NULL) {
+    if (handler == NULL) {
         close(fd);
         return NULL;
     }
 
-    reader->fd = fd;
+    handler->fd = fd;
 
-    return reader;
+    return handler;
 }
 
-void liex_handler_free(struct liex_handler *reader) {
-    close(reader->fd);
-    free(reader);
+void liex_handler_free(struct liex_handler *handler) {
+    close(handler->fd);
+    free(handler);
 }
 
-int liex_handler_extract_once(struct liex_handler* reader, struct liex_data *out) {
+int liex_handler_extract_once(struct liex_handler* handler, struct liex_data *out) {
     struct input_event ev;
 
     for (;;) {
-        ssize_t n = read(reader->fd, &ev, sizeof ev);
+        ssize_t n = read(handler->fd, &ev, sizeof ev);
 
         if (n < 0) {
             break;
@@ -54,3 +54,8 @@ int liex_handler_extract_once(struct liex_handler* reader, struct liex_data *out
     return 1;
 }
 
+void liex_handler_drain(struct liex_handler* handler) {
+    struct input_event ev;
+
+    while (read(handler->fd, &ev, sizeof ev) > 0);
+}
