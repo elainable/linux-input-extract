@@ -1,11 +1,14 @@
 #ifndef LIEX_HANDLER_HEADER
 #define LIEX_HANDLER_HEADER
 
+#include <stdint.h>
 #include <unistd.h>
 
 struct liex_data {
     ssize_t trig_sec;
     ssize_t trig_usec;
+
+    uint16_t code;
 };
 
 struct liex_handler {
